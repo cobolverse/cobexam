@@ -1,0 +1,50 @@
+{
+  "title": "Stock ledger with back orders",
+  "features": [
+    "OCCURS DEPENDING ON",
+    "SEARCH ALL",
+    "INDEXED BY",
+    "EVALUATE"
+  ],
+  "bugs": [
+    {
+      "id": "phantom-stock",
+      "level": "medium",
+      "ticket": "When a delivery arrives for an item we owe to customers, the report shows more stock than we have on the shelf.",
+      "edits": [
+        [
+          "               COMPUTE IT-ON-HAND (IX) =\n                   IT-ON-HAND (IX) + SR-QTY - IT-SHORT (IX)\n",
+          "               ADD SR-QTY TO IT-ON-HAND (IX)\n"
+        ]
+      ]
+    },
+    {
+      "id": "hidden-backorder",
+      "level": "easy",
+      "ticket": "The word BACKORDER never shows up on the report any more, even for items with a negative balance.",
+      "edits": [
+        [
+          "               WHEN IT-SHORT (IX) > 0\n                   MOVE \" BACKORDER\" TO OL-NOTE\n               WHEN IT-ON-HAND (IX) <= IT-REORDER (IX)\n                   MOVE \" REORDER\" TO OL-NOTE\n",
+          "               WHEN IT-ON-HAND (IX) <= IT-REORDER (IX)\n                   MOVE \" REORDER\" TO OL-NOTE\n               WHEN IT-SHORT (IX) > 0\n                   MOVE \" BACKORDER\" TO OL-NOTE\n"
+        ]
+      ]
+    }
+  ],
+  "twist": {
+    "edits": [
+      [
+        "IT-ON-HAND (IX) <= IT-REORDER (IX)",
+        "IT-ON-HAND (IX) < IT-REORDER (IX)"
+      ]
+    ],
+    "solution": [
+      "MA100000500050BOLT"
+    ]
+  },
+  "reach": {
+    "line": "BACKORDER$",
+    "lines": 3,
+    "edge": true
+  },
+  "record": "M[A-Z0-9]{5}[0-9]{8}[ -~]{0,10}|[A-Z][A-Z0-9]{5}[0-9]{4}"
+}

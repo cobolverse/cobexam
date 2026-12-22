@@ -1,0 +1,50 @@
+{
+  "title": "Account number check digits",
+  "features": [
+    "reference modification",
+    "INSPECT",
+    "STRING",
+    "class conditions",
+    "DIVIDE REMAINDER"
+  ],
+  "bugs": [
+    {
+      "id": "letters-refused",
+      "level": "hard",
+      "ticket": "Accounts with letters in them are reported with the wrong check digits. All-digit accounts from countries early in the alphabet are mostly fine.",
+      "edits": [
+        [
+          "WS-WORK                 PIC 9(6).",
+          "WS-WORK                 PIC 9(3)."
+        ]
+      ]
+    },
+    {
+      "id": "growing-length",
+      "level": "medium",
+      "ticket": "The first account of the day is checked properly. After that, good accounts are rejected for their length.",
+      "edits": [
+        [
+          "           MOVE ZERO TO WS-LEN\n",
+          ""
+        ],
+        [
+          "WS-LEN                  PIC 99.",
+          "WS-LEN                  PIC 99 VALUE 0."
+        ]
+      ]
+    }
+  ],
+  "twist": {
+    "edits": [
+      [
+        "IF WS-ACCT (1:2) IS NOT ALPHABETIC",
+        "IF WS-ACCT (1:1) IS NOT ALPHABETIC"
+      ]
+    ],
+    "solution": [
+      "G1123456789"
+    ]
+  },
+  "record": "[A-Za-z0-9./-]{1,24}"
+}

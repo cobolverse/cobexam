@@ -1,0 +1,49 @@
+{
+  "title": "Ranking with ties",
+  "features": [
+    "SORT",
+    "INPUT and OUTPUT PROCEDURE",
+    "RELEASE and RETURN",
+    "sections"
+  ],
+  "bugs": [
+    {
+      "id": "dense-ranks",
+      "level": "easy",
+      "ticket": "After a tie, the next person gets the wrong rank. Two people sharing 1st should be followed by 3rd.",
+      "edits": [
+        [
+          "               MOVE WS-PLACE TO WS-RANK\n",
+          "               ADD 1 TO WS-RANK\n"
+        ]
+      ]
+    },
+    {
+      "id": "rank-zero",
+      "level": "medium",
+      "ticket": "Now and then a department's list starts with rank 0.",
+      "edits": [
+        [
+          "           IF WS-PLACE = 1 OR SW-POINTS NOT = WS-PREV-POINTS\n",
+          "           IF SW-POINTS NOT = WS-PREV-POINTS\n"
+        ],
+        [
+          "WS-PREV-POINTS      PIC 9(3).",
+          "WS-PREV-POINTS      PIC 9(3) VALUE 999."
+        ]
+      ]
+    }
+  ],
+  "twist": {
+    "edits": [
+      [
+        "SC-POINTS NOT > 100",
+        "SC-POINTS < 100"
+      ]
+    ],
+    "solution": [
+      "ACCTAL      100"
+    ]
+  },
+  "record": "[A-Z ]{12}[A-Z0-9 ]{3}"
+}

@@ -1,0 +1,56 @@
+{
+  "title": "Batch balancing",
+  "features": [
+    "REDEFINES",
+    "zoned signs",
+    "EVALUATE ALSO",
+    "NUMERIC test"
+  ],
+  "bugs": [
+    {
+      "id": "credits-rejected",
+      "level": "hard",
+      "ticket": "Every credit (negative amount) is rejected. The sending system says its file has not changed.",
+      "edits": [
+        [
+          "DT-AMOUNT       PIC S9(5)V99.",
+          "DT-AMOUNT       PIC 9(5)V99."
+        ]
+      ]
+    },
+    {
+      "id": "sticky-reject",
+      "level": "medium",
+      "ticket": "Once one batch has a rejected record, every batch after it counts as bad, even when it is OUT BY +0.00 with the right count.",
+      "edits": [
+        [
+          "MOVE ZERO TO WS-COUNT WS-REJECTS WS-SUM WS-HASH",
+          "MOVE ZERO TO WS-COUNT WS-SUM WS-HASH"
+        ],
+        [
+          "WS-REJECTS              PIC 9(4).",
+          "WS-REJECTS              PIC 9(4) VALUE 0."
+        ]
+      ]
+    }
+  ],
+  "twist": {
+    "edits": [
+      [
+        "           IF WS-DIFF = ZERO AND TR-COUNT = WS-COUNT\n                   AND WS-REJECTS = ZERO\n",
+        "           IF WS-DIFF = ZERO AND WS-REJECTS = ZERO\n"
+      ]
+    ],
+    "solution": [
+      "HB001260101",
+      "D0000010000100",
+      "T0002000000100"
+    ]
+  },
+  "reach": {
+    "line": "^BATCH .* HASH",
+    "lines": 4,
+    "edge": true
+  },
+  "record": "H[A-Z][0-9]{9}|D[A-Z0-9]{6}[0-9]{6}[0-9p-y]|T[0-9]{12}[0-9p-y]"
+}

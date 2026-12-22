@@ -1,0 +1,51 @@
+{
+  "title": "Aged receivables",
+  "features": [
+    "INTEGER-OF-DATE",
+    "DATE-OF-INTEGER",
+    "REDEFINES tables",
+    "EVALUATE THRU"
+  ],
+  "bugs": [
+    {
+      "id": "early-weekday",
+      "level": "easy",
+      "ticket": "The weekday printed beside each due date is a day early.",
+      "edits": [
+        [
+          "FUNCTION MOD (WS-DUE 7) + 1",
+          "FUNCTION MOD (WS-DUE - 1 7) + 1"
+        ]
+      ]
+    },
+    {
+      "id": "always-late",
+      "level": "hard",
+      "ticket": "Invoices that are not due yet are listed as late, and customers are being charged for it.",
+      "edits": [
+        [
+          "WS-DAYS-LATE            PIC S9(6) COMP.",
+          "WS-DAYS-LATE            PIC 9(6) COMP."
+        ]
+      ]
+    }
+  ],
+  "twist": {
+    "edits": [
+      [
+        "WHEN 31 THRU 60",
+        "WHEN 31 THRU 61"
+      ]
+    ],
+    "solution": [
+      "20260401",
+      "00001202512310010000"
+    ]
+  },
+  "reach": {
+    "line": "LATE",
+    "lines": 2,
+    "edge": true
+  },
+  "record": "[0-9]{8}|[0-9]{20}"
+}
