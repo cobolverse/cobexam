@@ -16,7 +16,7 @@ from .runner import Builder
 def read_jsonl(path):
     if not Path(path).exists():
         return []
-    return [json.loads(x) for x in Path(path).read_text().splitlines() if x.strip()]
+    return [json.loads(x) for x in Path(path).read_text(encoding="utf-8").splitlines() if x.strip()]
 
 
 def write(path, text):
@@ -55,11 +55,12 @@ def cmd_ask(args):
     def ask(question):
         try:
             return question, subprocess.run(args.cmd, shell=True, input=question["prompt"],
-                                            text=True, stdout=subprocess.PIPE, timeout=args.timeout)
+                                            encoding="utf-8", errors="replace",
+                                            stdout=subprocess.PIPE, timeout=args.timeout)
         except subprocess.TimeoutExpired:
             return question, None
 
-    with ThreadPoolExecutor(args.jobs) as pool, open(args.out, "a") as out:
+    with ThreadPoolExecutor(args.jobs) as pool, open(args.out, "a", encoding="utf-8") as out:
         for question, run in pool.map(ask, todo):
             if run is None or run.returncode:
                 failed += 1

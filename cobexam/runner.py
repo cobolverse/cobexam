@@ -2,7 +2,6 @@
 import hashlib
 import os
 import re
-import resource
 import shutil
 import subprocess
 import tempfile
@@ -12,6 +11,12 @@ from pathlib import Path
 RUN_SECONDS = 10
 OUTPUT_BYTES = 1 << 20
 MEMORY_BYTES = 1 << 30
+
+
+try:
+    import resource
+except ImportError:  # Windows can put the questions to a model, but can't grade
+    resource = None
 
 
 class BuildError(Exception):
