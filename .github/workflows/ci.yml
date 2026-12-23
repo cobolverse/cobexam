@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Unit tests and self-check
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq gnucobol3 rustc
+      - run: make test
+      - run: make selfcheck
+
+  room:
+    name: The exam room (container)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: make exam SEED=ci
+      - name: Grade a paper that repeats every question back
+        run: |
+          python3 -m cobexam ask exam.jsonl --cmd cat --yes
+          make grade SEED=ci MODEL=parrot OUT=parrot.json
+          python3 -c 'import json; r = json.load(open("parrot.json")); assert r["answered"] == 81 and r["score"] == 0, r'

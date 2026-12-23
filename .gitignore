@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+/_site/
+/exam.jsonl
+/answers.jsonl
+/node_modules/

@@ -1,0 +1,101 @@
+@font-face { font-family: "Old Standard"; src: url(fonts/old-standard-tt-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Old Standard"; font-weight: 700; src: url(fonts/old-standard-tt-latin-700-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Old Standard"; font-style: italic; src: url(fonts/old-standard-tt-latin-400-italic.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Caveat Brush"; src: url(fonts/caveat-brush-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url(fonts/plex-mono-400.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --cover: #8fb3cd;
+  --cover-deep: #6f98b6;
+  --ink: #14202b;
+  --soft: #47596a;
+  --page: #f6f9fb;
+  --rule: #b9d0e2;
+  --margin: #e0a39b;
+  --red: #b8261a;
+  --pencil: #2c3f63;
+  --mono: "Plex Mono", ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.125rem/1.55 "Old Standard", "Century Schoolbook", Georgia, serif; }
+a { color: inherit; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--red); }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+/* The blue book */
+.cover { background: var(--cover); border-bottom: 10px solid var(--cover-deep); padding: clamp(1rem, 4vw, 3rem); }
+.cover-in { max-width: 60rem; margin: 0 auto; border: 3px double var(--ink); padding: clamp(1.25rem, 4vw, 3rem); text-align: center; }
+.cover-top { margin: 0; font-size: clamp(1.1rem, 3vw, 1.6rem); font-variant: small-caps; letter-spacing: .06em; }
+.cover h1 { margin: 0; font-size: clamp(4.5rem, 19vw, 12rem); line-height: .95; font-weight: 700; letter-spacing: -.01em; }
+.cover-sub { margin: .5rem 0 2rem; font-size: clamp(1.15rem, 3vw, 1.6rem); font-style: italic; text-wrap: balance; }
+.fields { max-width: 34rem; margin: 0 auto; text-align: left; }
+.fields div { display: flex; gap: .75rem; align-items: baseline; border-bottom: 1px solid var(--ink); margin-top: .7rem; }
+.fields dt { flex: none; }
+.fields dd { margin: 0; flex: 1; text-align: right; font-weight: 700; }
+.fields .hand { font: 400 1.6rem/1 "Caveat Brush", cursive; color: var(--pencil); }
+.cover-links { margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: center; font-weight: 700; }
+
+main { max-width: 74rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
+section { padding: clamp(2.5rem, 6vw, 4.5rem) 0 0; }
+section > p, #limits ul { max-width: 42rem; }
+h2 { font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.1; margin: 0 0 1rem; }
+h3 { font-size: 1.6rem; margin: 0; display: flex; justify-content: space-between; align-items: baseline; }
+.parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem 2.5rem; }
+.parts article { border-top: 3px solid var(--ink); padding-top: .6rem; }
+.parts p { margin: .4rem 0 0; }
+.count { font-size: 1.1rem; font-weight: 400; color: var(--soft); }
+.small { font-size: 1rem; color: var(--soft); }
+
+/* The desk */
+.picker { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; margin: 1.25rem 0 1rem; }
+.tabs { display: flex; border: 2px solid var(--ink); }
+button, select { font: inherit; color: inherit; }
+.tabs button { border: 0; background: none; padding: .45rem .9rem; cursor: pointer; }
+.tabs button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.picker label { display: flex; gap: .5rem; align-items: center; min-width: 0; }
+select { background: #fff; border: 2px solid var(--ink); border-radius: 0; padding: .45rem; max-width: 100%; min-width: 0; }
+.desk { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.listing { background: #fff; border: 1px solid var(--rule); height: 40rem; overflow: auto; font: .82rem/1.5 var(--mono); padding: .5rem 0; }
+.line { display: flex; width: max-content; min-width: 100%; border: 0; background: none; padding: 0 1rem 0 0; font: inherit; text-align: left; white-space: pre; }
+.line i { flex: none; width: 3.4rem; padding-right: .8rem; text-align: right; font-style: normal; color: #5f7486; user-select: none; }
+button.line { cursor: pointer; }
+button.line:hover { background: #e4eef6; }
+.line.miss { text-decoration: line-through; text-decoration-color: var(--red); }
+.line.hit { background: #fbe3df; box-shadow: inset 4px 0 var(--red); }
+.sheet { background: repeating-linear-gradient(#fff 0 calc(2rem - 1px), var(--rule) calc(2rem - 1px) 2rem); border: 1px solid var(--rule); border-left: 3px double var(--margin); padding: 0 1.1rem 2rem; line-height: 2rem; min-height: 40rem; }
+.sheet p { margin: 0 0 2rem; }
+.sheet p.tight { margin: 0; }
+.sheet pre { margin: 0 0 2rem; font: .82rem/2rem var(--mono); overflow-x: auto; }
+.sheet textarea { display: block; width: 100%; height: 16rem; margin: 0 0 1rem; padding: 0 .4rem; border: 2px solid var(--ink); border-radius: 0; background: #fff; font: .82rem/1.5rem var(--mono); resize: vertical; white-space: pre; overflow: auto; color: var(--pencil); }
+.sheet .act { display: flex; flex-wrap: wrap; gap: .75rem; line-height: 1.5; margin-bottom: 1rem; }
+.act button { border: 2px solid var(--ink); background: var(--ink); color: #fff; padding: .4rem 1rem; cursor: pointer; }
+.act button.quiet { background: #fff; color: var(--ink); }
+.mark { font: 400 2.2rem/2rem "Caveat Brush", cursive; color: var(--red); }
+.marked .bad { color: var(--red); }
+.marked .bad s { text-decoration-thickness: 2px; }
+
+/* Tables and lists */
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 34rem; font-variant-numeric: lining-nums tabular-nums; }
+th, td { text-align: right; padding: .6rem .75rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+thead th { border-bottom: 3px solid var(--ink); }
+td small { display: block; font-size: .95rem; color: var(--soft); }
+td.score { font: 400 1.9rem/1.2 "Caveat Brush", cursive; color: var(--red); }
+.syllabus { list-style: none; padding: 0; margin: 0; columns: 2 24rem; column-gap: 3rem; }
+.syllabus li { break-inside: avoid; padding: .55rem 0; border-bottom: 1px solid var(--rule); }
+.syllabus small { display: block; font-size: 1rem; color: var(--soft); }
+pre code, code { font-family: var(--mono); font-size: .85em; }
+#enter pre { background: var(--ink); color: #eaf2f8; padding: 1rem 1.25rem; overflow-x: auto; line-height: 1.7; }
+#limits li { margin-bottom: .5rem; }
+footer { margin-top: 4rem; background: var(--cover); border-top: 10px solid var(--cover-deep); padding: 1.5rem; text-align: center; }
+footer p { margin: 0; }
+
+@media (max-width: 56rem) {
+  .desk { grid-template-columns: minmax(0, 1fr); }
+  .listing { height: 26rem; }
+  .sheet { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

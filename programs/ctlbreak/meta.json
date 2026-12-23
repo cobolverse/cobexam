@@ -1,0 +1,49 @@
+{
+  "title": "Sales report with control breaks",
+  "features": [
+    "control breaks",
+    "SIGN LEADING SEPARATE",
+    "CR and DB pictures"
+  ],
+  "bugs": [
+    {
+      "id": "lost-region",
+      "level": "easy",
+      "ticket": "The last region's REGION line is missing from every report, and the ALL SALES figure is too low.",
+      "edits": [
+        [
+          "           IF NOT FIRST-RECORD\n               PERFORM REGION-BREAK\n",
+          "           IF NOT FIRST-RECORD\n               PERFORM STORE-BREAK\n"
+        ]
+      ]
+    },
+    {
+      "id": "lost-minus",
+      "level": "hard",
+      "ticket": "Stores that refunded more than they sold are shown as if they had made money.",
+      "edits": [
+        [
+          "WS-STORE-SUM        PIC S9(7)V99",
+          "WS-STORE-SUM        PIC 9(7)V99"
+        ]
+      ]
+    }
+  ],
+  "twist": {
+    "edits": [
+      [
+        "IF SA-AMOUNT < ZERO",
+        "IF SA-AMOUNT <= ZERO"
+      ]
+    ],
+    "solution": [
+      "EAST 001+0000000"
+    ]
+  },
+  "reach": {
+    "line": "^REGION",
+    "lines": 4,
+    "edge": true
+  },
+  "record": "[A-Z ]{5}[0-9]{3}[+-][0-9]{7}"
+}

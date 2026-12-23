@@ -1,0 +1,55 @@
+{
+  "title": "Word statistics",
+  "features": [
+    "UNSTRING",
+    "STRING WITH POINTER",
+    "INSPECT",
+    "PERFORM THRU",
+    "period-ended sentences"
+  ],
+  "bugs": [
+    {
+      "id": "stray-period",
+      "level": "hard",
+      "ticket": "The LONGEST column is not the longest word on the line. It is usually one of the last ones that beat its neighbour.",
+      "edits": [
+        [
+          "                   MOVE WS-WORD TO WS-LONGEST\n                   MOVE WS-WORD-LEN TO WS-LONGEST-LEN.\n",
+          "                   MOVE WS-WORD TO WS-LONGEST.\n                   MOVE WS-WORD-LEN TO WS-LONGEST-LEN.\n"
+        ]
+      ]
+    },
+    {
+      "id": "vowels-add-up",
+      "level": "easy",
+      "ticket": "The VOWELS count is right on the first line and then only ever goes up.",
+      "edits": [
+        [
+          "           MOVE 0 TO WS-WORDS WS-LONGEST-LEN WS-VOWELS.\n",
+          "           MOVE 0 TO WS-WORDS WS-LONGEST-LEN.\n"
+        ],
+        [
+          "WS-VOWELS               PIC 99.",
+          "WS-VOWELS               PIC 99 VALUE 0."
+        ]
+      ]
+    }
+  ],
+  "twist": {
+    "edits": [
+      [
+        "WS-INITIALS             PIC X(8).",
+        "WS-INITIALS             PIC X(9)."
+      ]
+    ],
+    "solution": [
+      "A B C D E F G H I"
+    ]
+  },
+  "reach": {
+    "line": "^001 WORDS",
+    "lines": 1,
+    "edge": true
+  },
+  "record": "[ -~]{0,60}"
+}

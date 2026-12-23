@@ -1,0 +1,49 @@
+{
+  "title": "Trip log with a rolling meter",
+  "features": [
+    "ON SIZE ERROR",
+    "scope terminators",
+    "high-order truncation"
+  ],
+  "bugs": [
+    {
+      "id": "silent-trips",
+      "level": "hard",
+      "ticket": "Hardly any trips print. The totals at the end look right.",
+      "edits": [
+        [
+          "                   ADD 1 TO STUCK\n                   END-ADD\n",
+          "                   ADD 1 TO STUCK\n"
+        ]
+      ]
+    },
+    {
+      "id": "no-rollovers",
+      "level": "medium",
+      "ticket": "ROLLOVERS is always 0, even when the meter has obviously gone around.",
+      "edits": [
+        [
+          "METER-BIG               PIC 9(6)V9.",
+          "METER-BIG               PIC 9(4)V9."
+        ]
+      ]
+    }
+  ],
+  "twist": {
+    "edits": [
+      [
+        "IF METER-BIG > 9999.9",
+        "IF METER-BIG >= 9999.9"
+      ]
+    ],
+    "solution": [
+      "T099992000"
+    ]
+  },
+  "reach": {
+    "line": "^METER",
+    "lines": 2,
+    "edge": true
+  },
+  "record": "S|Z|T[0-9]{9}"
+}

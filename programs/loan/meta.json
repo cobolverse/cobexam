@@ -1,0 +1,44 @@
+{
+  "title": "Loan pay-down schedule",
+  "features": [
+    "COMPUTE ROUNDED",
+    "COMP-3 scale",
+    "PERFORM THRU"
+  ],
+  "bugs": [
+    {
+      "id": "rough-rate",
+      "level": "hard",
+      "ticket": "Our interest figures differ from the bank's by small amounts, more on big loans. Their letter says the monthly rate is kept to six decimal places.",
+      "edits": [
+        [
+          "WS-MONTH-RATE       PIC S9V9(6).",
+          "WS-MONTH-RATE       PIC S9V9(4)."
+        ]
+      ]
+    },
+    {
+      "id": "big-last-payment",
+      "level": "medium",
+      "ticket": "The LAST payment is sometimes bigger than the payment the customer agreed to. It should never be.",
+      "edits": [
+        [
+          "IF WS-BALANCE + WS-INTEREST <= LN-PAYMENT",
+          "IF WS-BALANCE <= LN-PAYMENT"
+        ]
+      ]
+    }
+  ],
+  "twist": {
+    "edits": [
+      [
+        "IF WS-BALANCE + WS-INTEREST <= LN-PAYMENT",
+        "IF WS-BALANCE + WS-INTEREST < LN-PAYMENT"
+      ]
+    ],
+    "solution": [
+      "A00100020000000000010000"
+    ]
+  },
+  "record": "[A-Z][0-9]{23}"
+}

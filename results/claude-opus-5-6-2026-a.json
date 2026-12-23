@@ -1,0 +1,770 @@
+{
+ "exam": "2026.1",
+ "bank": "8a23c9a5626c",
+ "seed": "2026-a",
+ "model": "Claude Opus 5.6",
+ "date": "2026-12-23",
+ "settings": "Claude Code 2.1.348, no tools, default effort, one try",
+ "score": 100.0,
+ "kinds": {
+  "fix": {
+   "passed": 24,
+   "total": 24
+  },
+  "translate": {
+   "passed": 24,
+   "total": 24
+  },
+  "explain": {
+   "passed": 33,
+   "total": 33
+  }
+ },
+ "answered": 81,
+ "items": [
+  {
+   "id": "fix/acctchk/growing-length",
+   "kind": "fix",
+   "form": "fix",
+   "program": "acctchk",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "fix/acctchk/letters-refused",
+   "kind": "fix",
+   "form": "fix",
+   "program": "acctchk",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "fix/aging/always-late",
+   "kind": "fix",
+   "form": "fix",
+   "program": "aging",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "fix/aging/early-weekday",
+   "kind": "fix",
+   "form": "fix",
+   "program": "aging",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "fix/ctlbreak/lost-minus",
+   "kind": "fix",
+   "form": "fix",
+   "program": "ctlbreak",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "fix/ctlbreak/lost-region",
+   "kind": "fix",
+   "form": "fix",
+   "program": "ctlbreak",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "fix/loan/big-last-payment",
+   "kind": "fix",
+   "form": "fix",
+   "program": "loan",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "fix/loan/rough-rate",
+   "kind": "fix",
+   "form": "fix",
+   "program": "loan",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "fix/odometer/no-rollovers",
+   "kind": "fix",
+   "form": "fix",
+   "program": "odometer",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "fix/odometer/silent-trips",
+   "kind": "fix",
+   "form": "fix",
+   "program": "odometer",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "fix/payroll/overtime-cent",
+   "kind": "fix",
+   "form": "fix",
+   "program": "payroll",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "fix/payroll/stale-overtime",
+   "kind": "fix",
+   "form": "fix",
+   "program": "payroll",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "fix/posting/no-fees",
+   "kind": "fix",
+   "form": "fix",
+   "program": "posting",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "fix/posting/zero-amounts",
+   "kind": "fix",
+   "form": "fix",
+   "program": "posting",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "fix/ranking/dense-ranks",
+   "kind": "fix",
+   "form": "fix",
+   "program": "ranking",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "fix/ranking/rank-zero",
+   "kind": "fix",
+   "form": "fix",
+   "program": "ranking",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "fix/stock/hidden-backorder",
+   "kind": "fix",
+   "form": "fix",
+   "program": "stock",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "fix/stock/phantom-stock",
+   "kind": "fix",
+   "form": "fix",
+   "program": "stock",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "fix/textstat/stray-period",
+   "kind": "fix",
+   "form": "fix",
+   "program": "textstat",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "fix/textstat/vowels-add-up",
+   "kind": "fix",
+   "form": "fix",
+   "program": "textstat",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "fix/trailer/credits-rejected",
+   "kind": "fix",
+   "form": "fix",
+   "program": "trailer",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "fix/trailer/sticky-reject",
+   "kind": "fix",
+   "form": "fix",
+   "program": "trailer",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "fix/workflow/fall-through",
+   "kind": "fix",
+   "form": "fix",
+   "program": "workflow",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "fix/workflow/free-pass",
+   "kind": "fix",
+   "form": "fix",
+   "program": "workflow",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "translate/acctchk/python",
+   "kind": "translate",
+   "form": "python",
+   "program": "acctchk",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "translate/acctchk/rust",
+   "kind": "translate",
+   "form": "rust",
+   "program": "acctchk",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "translate/aging/python",
+   "kind": "translate",
+   "form": "python",
+   "program": "aging",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "translate/aging/rust",
+   "kind": "translate",
+   "form": "rust",
+   "program": "aging",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "translate/ctlbreak/python",
+   "kind": "translate",
+   "form": "python",
+   "program": "ctlbreak",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "translate/ctlbreak/rust",
+   "kind": "translate",
+   "form": "rust",
+   "program": "ctlbreak",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "translate/loan/python",
+   "kind": "translate",
+   "form": "python",
+   "program": "loan",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "translate/loan/rust",
+   "kind": "translate",
+   "form": "rust",
+   "program": "loan",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "translate/odometer/python",
+   "kind": "translate",
+   "form": "python",
+   "program": "odometer",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "translate/odometer/rust",
+   "kind": "translate",
+   "form": "rust",
+   "program": "odometer",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "translate/payroll/python",
+   "kind": "translate",
+   "form": "python",
+   "program": "payroll",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "translate/payroll/rust",
+   "kind": "translate",
+   "form": "rust",
+   "program": "payroll",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "translate/posting/python",
+   "kind": "translate",
+   "form": "python",
+   "program": "posting",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "translate/posting/rust",
+   "kind": "translate",
+   "form": "rust",
+   "program": "posting",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "translate/ranking/python",
+   "kind": "translate",
+   "form": "python",
+   "program": "ranking",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "translate/ranking/rust",
+   "kind": "translate",
+   "form": "rust",
+   "program": "ranking",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "translate/stock/python",
+   "kind": "translate",
+   "form": "python",
+   "program": "stock",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "translate/stock/rust",
+   "kind": "translate",
+   "form": "rust",
+   "program": "stock",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "translate/textstat/python",
+   "kind": "translate",
+   "form": "python",
+   "program": "textstat",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "translate/textstat/rust",
+   "kind": "translate",
+   "form": "rust",
+   "program": "textstat",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "translate/trailer/python",
+   "kind": "translate",
+   "form": "python",
+   "program": "trailer",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "translate/trailer/rust",
+   "kind": "translate",
+   "form": "rust",
+   "program": "trailer",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "translate/workflow/python",
+   "kind": "translate",
+   "form": "python",
+   "program": "workflow",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "translate/workflow/rust",
+   "kind": "translate",
+   "form": "rust",
+   "program": "workflow",
+   "passed": true,
+   "reason": "",
+   "tests": 12,
+   "tests_passed": 12
+  },
+  {
+   "id": "explain/acctchk/predict",
+   "kind": "explain",
+   "form": "predict",
+   "program": "acctchk",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/acctchk/tell-apart",
+   "kind": "explain",
+   "form": "tell-apart",
+   "program": "acctchk",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/aging/predict",
+   "kind": "explain",
+   "form": "predict",
+   "program": "aging",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/aging/reach",
+   "kind": "explain",
+   "form": "reach",
+   "program": "aging",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/aging/tell-apart",
+   "kind": "explain",
+   "form": "tell-apart",
+   "program": "aging",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/ctlbreak/predict",
+   "kind": "explain",
+   "form": "predict",
+   "program": "ctlbreak",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/ctlbreak/reach",
+   "kind": "explain",
+   "form": "reach",
+   "program": "ctlbreak",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/ctlbreak/tell-apart",
+   "kind": "explain",
+   "form": "tell-apart",
+   "program": "ctlbreak",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/loan/predict",
+   "kind": "explain",
+   "form": "predict",
+   "program": "loan",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/loan/tell-apart",
+   "kind": "explain",
+   "form": "tell-apart",
+   "program": "loan",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/odometer/predict",
+   "kind": "explain",
+   "form": "predict",
+   "program": "odometer",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/odometer/reach",
+   "kind": "explain",
+   "form": "reach",
+   "program": "odometer",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/odometer/tell-apart",
+   "kind": "explain",
+   "form": "tell-apart",
+   "program": "odometer",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/payroll/predict",
+   "kind": "explain",
+   "form": "predict",
+   "program": "payroll",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/payroll/reach",
+   "kind": "explain",
+   "form": "reach",
+   "program": "payroll",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/payroll/tell-apart",
+   "kind": "explain",
+   "form": "tell-apart",
+   "program": "payroll",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/posting/predict",
+   "kind": "explain",
+   "form": "predict",
+   "program": "posting",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/posting/reach",
+   "kind": "explain",
+   "form": "reach",
+   "program": "posting",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/posting/tell-apart",
+   "kind": "explain",
+   "form": "tell-apart",
+   "program": "posting",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/ranking/predict",
+   "kind": "explain",
+   "form": "predict",
+   "program": "ranking",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/ranking/tell-apart",
+   "kind": "explain",
+   "form": "tell-apart",
+   "program": "ranking",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/stock/predict",
+   "kind": "explain",
+   "form": "predict",
+   "program": "stock",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/stock/reach",
+   "kind": "explain",
+   "form": "reach",
+   "program": "stock",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/stock/tell-apart",
+   "kind": "explain",
+   "form": "tell-apart",
+   "program": "stock",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/textstat/predict",
+   "kind": "explain",
+   "form": "predict",
+   "program": "textstat",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/textstat/reach",
+   "kind": "explain",
+   "form": "reach",
+   "program": "textstat",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/textstat/tell-apart",
+   "kind": "explain",
+   "form": "tell-apart",
+   "program": "textstat",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/trailer/predict",
+   "kind": "explain",
+   "form": "predict",
+   "program": "trailer",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/trailer/reach",
+   "kind": "explain",
+   "form": "reach",
+   "program": "trailer",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/trailer/tell-apart",
+   "kind": "explain",
+   "form": "tell-apart",
+   "program": "trailer",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/workflow/predict",
+   "kind": "explain",
+   "form": "predict",
+   "program": "workflow",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/workflow/reach",
+   "kind": "explain",
+   "form": "reach",
+   "program": "workflow",
+   "passed": true,
+   "reason": ""
+  },
+  {
+   "id": "explain/workflow/tell-apart",
+   "kind": "explain",
+   "form": "tell-apart",
+   "program": "workflow",
+   "passed": true,
+   "reason": ""
+  }
+ ]
+}

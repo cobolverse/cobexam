@@ -1,0 +1,51 @@
+{
+  "title": "Posting through a subprogram",
+  "features": [
+    "CALL",
+    "BY CONTENT",
+    "BY REFERENCE",
+    "retained WORKING-STORAGE",
+    "GOBACK"
+  ],
+  "bugs": [
+    {
+      "id": "zero-amounts",
+      "level": "medium",
+      "ticket": "The balances are right, but accepted postings print an amount of 0.00.",
+      "edits": [
+        [
+          "                   BY CONTENT WS-AMOUNT\n",
+          "                   BY REFERENCE WS-AMOUNT\n"
+        ]
+      ]
+    },
+    {
+      "id": "no-fees",
+      "level": "hard",
+      "ticket": "Nobody has been charged the fee on every fourth accepted posting since the last release.",
+      "edits": [
+        [
+          "       PROGRAM-ID. POSTER.\n",
+          "       PROGRAM-ID. POSTER IS INITIAL.\n"
+        ]
+      ]
+    }
+  ],
+  "twist": {
+    "edits": [
+      [
+        "IF WS-NEW-BALANCE < -50",
+        "IF WS-NEW-BALANCE <= -50"
+      ]
+    ],
+    "solution": [
+      "1W0015000"
+    ]
+  },
+  "reach": {
+    "line": "^ACCOUNT [123]",
+    "lines": 5,
+    "edge": true
+  },
+  "record": "[0-9][DW][0-9]{7}"
+}

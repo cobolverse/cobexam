@@ -1,0 +1,50 @@
+{
+  "title": "Weekly pay register",
+  "features": [
+    "COMP-3",
+    "ROUNDED",
+    "EVALUATE",
+    "edited pictures"
+  ],
+  "bugs": [
+    {
+      "id": "stale-overtime",
+      "level": "medium",
+      "ticket": "Some people who did not work overtime are being paid for it. It started after we stopped sorting the time cards.",
+      "edits": [
+        [
+          "           MOVE ZERO TO WS-OT-HOURS WS-OT-PAY\n",
+          "           MOVE ZERO TO WS-OT-HOURS\n"
+        ]
+      ]
+    },
+    {
+      "id": "overtime-cent",
+      "level": "easy",
+      "ticket": "Overtime checks are sometimes one cent short of what the union's calculator says. Regular pay is always right.",
+      "edits": [
+        [
+          "               COMPUTE WS-OT-PAY ROUNDED =\n",
+          "               COMPUTE WS-OT-PAY =\n"
+        ]
+      ]
+    }
+  ],
+  "twist": {
+    "edits": [
+      [
+        "IF TC-HOURS > 40 AND",
+        "IF TC-HOURS >= 40 AND"
+      ]
+    ],
+    "solution": [
+      "0001ADAMS       4001000H"
+    ]
+  },
+  "reach": {
+    "line": "^TOTALS",
+    "lines": 2,
+    "edge": true
+  },
+  "record": "[0-9]{4}[ -~]{12}[0-9]{7}[ -~]?"
+}

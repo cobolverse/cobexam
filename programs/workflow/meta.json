@@ -1,0 +1,50 @@
+{
+  "title": "Order life cycle, 1974 style",
+  "features": [
+    "GO TO DEPENDING ON",
+    "fall-through",
+    "NEXT SENTENCE",
+    "77 levels"
+  ],
+  "bugs": [
+    {
+      "id": "fall-through",
+      "level": "hard",
+      "ticket": "We refunded an order that was picked but never shipped. The R event should have been refused.",
+      "edits": [
+        [
+          "      *    CANCELLING A PICKED ORDER PUTS IT BACK TO PAID.\n           IF OR-EVENT (SUB) = \"C\" MOVE 2 TO STATE-NO\n               GO TO LEGAL.\n           GO TO NOT-LEGAL.\n",
+          "      *    CANCELLING A PICKED ORDER PUTS IT BACK TO PAID.\n           IF OR-EVENT (SUB) = \"C\" MOVE 2 TO STATE-NO\n               GO TO LEGAL.\n"
+        ]
+      ]
+    },
+    {
+      "id": "free-pass",
+      "level": "medium",
+      "ticket": "New orders accept any event at all and end up PAID.",
+      "edits": [
+        [
+          "           IF OR-EVENT (SUB) = \"P\" MOVE 2 TO STATE-NO\n               GO TO LEGAL.\n",
+          "           IF OR-EVENT (SUB) = \"P\" NEXT SENTENCE.\n               MOVE 2 TO STATE-NO\n               GO TO LEGAL.\n"
+        ]
+      ]
+    }
+  ],
+  "twist": {
+    "edits": [
+      [
+        "IF ILLEGAL = 3",
+        "IF ILLEGAL = 4"
+      ]
+    ],
+    "solution": [
+      "N001SSSP"
+    ]
+  },
+  "reach": {
+    "line": "^SHIPMENTS",
+    "lines": 2,
+    "edge": true
+  },
+  "record": "[A-Z][0-9]{3}[PKSRC]{0,12}"
+}
