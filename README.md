@@ -12,6 +12,8 @@ A COBOL exam for AI models: fix it, translate it, explain it. Every answer is gr
 
 The score is the average of the three parts. No AI marks anything.
 
+Claude Opus 5.6 scored 100 on seed 2026-a, so this version separates weaker models from strong ones, not strong ones from each other.
+
 ## Why it is built this way
 
 - **No stored answers.** A seed makes the hidden inputs, and the expected output comes from running the correct program with GnuCOBOL while grading. A new seed is a new set of inputs.

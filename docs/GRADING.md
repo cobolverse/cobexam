@@ -32,6 +32,7 @@ Answers may only read standard input and write standard output. An answer that c
 
 ## Limits
 
+- The first model to sit it, Claude Opus 5.6, scored 100. This version cannot rank models at that level; that needs longer programs and harder questions.
 - The programs are public, so a model may have trained on them. A seed changes the inputs, not the programs. `programs/README.md` has a canary string.
 - Twelve programs of 70 to 115 lines are a small sample. A difference of one or two questions between models means little; use several seeds.
 - The dialect is GnuCOBOL 3.2 with ASCII data.
