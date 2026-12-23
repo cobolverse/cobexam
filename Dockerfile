@@ -8,6 +8,7 @@ RUN apt-get update -qq \
 RUN useradd --create-home examinee
 COPY cobexam /exam/cobexam
 COPY programs /exam/programs
+COPY honours /exam/honours
 WORKDIR /exam
 ENV COBEXAM_SANDBOX=1 PYTHONDONTWRITEBYTECODE=1
 USER examinee

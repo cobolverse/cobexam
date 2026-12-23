@@ -1,0 +1,139 @@
+{
+  "title": "A parts planner",
+  "main": "BOMPLAN.cbl",
+  "record": "P[A-Z0-9]{4}\\d{11}|B[A-Z0-9]{8}\\d{3}|[DR][A-Z0-9]{4}\\d{5}",
+  "features": [
+    "RECURSIVE program with LOCAL-STORAGE",
+    "EXTERNAL tables shared by three programs",
+    "nested OCCURS",
+    "PERFORM THRU with GO TO",
+    "three kinds of rounding"
+  ],
+  "bugs": [
+    {
+      "id": "first-level",
+      "ticket": "A part that is used in several places was planned before all its needs were known.",
+      "edits": [
+        [
+          "BOMLEVEL.cbl",
+          "IF LN-DEPTH > PT-LEVEL (LN-PART)",
+          "IF PT-LEVEL (LN-PART) = 0"
+        ]
+      ]
+    },
+    {
+      "id": "shared-storage",
+      "ticket": "Some parts of a deep product come out on level 1, or with nothing ordered for them.",
+      "edits": [
+        [
+          "BOMLEVEL.cbl",
+          "       LOCAL-STORAGE SECTION.\n",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "one-short",
+      "ticket": "Now and then a week ends one piece short, with negative stock.",
+      "edits": [
+        [
+          "BOMNET.cbl",
+          "           IF WS-GOOD < WS-SHORT\n               ADD 1 TO WS-ORDER\n           END-IF\n",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "nearly-a-lot",
+      "ticket": "An order went to the supplier that wasn't a whole number of lots.",
+      "edits": [
+        [
+          "BOMNET.cbl",
+          "IF WS-LEFT > 0\n",
+          "IF WS-LEFT > 1\n"
+        ]
+      ]
+    },
+    {
+      "id": "week-one",
+      "ticket": "Orders that start in week 1 are reported as late.",
+      "edits": [
+        [
+          "BOMNET.cbl",
+          "IF WS-START < WS-FIRST",
+          "IF WS-START NOT > WS-FIRST"
+        ]
+      ]
+    },
+    {
+      "id": "odd-components",
+      "ticket": "The shop floor was one component short on an order.",
+      "edits": [
+        [
+          "BOMNET.cbl",
+          "LK-USAGE (LX) + 0.9",
+          "LK-USAGE (LX) + 0.5"
+        ]
+      ]
+    },
+    {
+      "id": "scrap-decimals",
+      "ticket": "Stock at the end is slightly wrong for parts with a scrap rate like 12.5.",
+      "edits": [
+        [
+          "BOMNET.cbl",
+          "WS-KEEP                 PIC 9V999 COMP-3",
+          "WS-KEEP                 PIC 9V99 COMP-3"
+        ]
+      ]
+    },
+    {
+      "id": "second-part-line",
+      "ticket": "After the lot size of a part was corrected with a second P line, its demand had vanished.",
+      "edits": [
+        [
+          "BOMPLAN.cbl",
+          "           END-IF\n           MOVE PP-ON-HAND TO",
+          "           END-IF\n           INITIALIZE PT-ENTRY (WS-HIT)\n           MOVE PP-ID TO PT-ID (WS-HIT)\n           MOVE PP-ON-HAND TO"
+        ]
+      ]
+    },
+    {
+      "id": "good-pieces-only",
+      "ticket": "Components run out for products with a high scrap rate.",
+      "edits": [
+        [
+          "BOMNET.cbl",
+          "WS-NEED = WS-ORDER * LK-USAGE",
+          "WS-NEED = WS-GOOD * LK-USAGE"
+        ]
+      ]
+    },
+    {
+      "id": "last-week",
+      "ticket": "Demand in week 6 never leads to an order.",
+      "edits": [
+        [
+          "BOMNET.cbl",
+          "UNTIL WS-WEEK > 6",
+          "UNTIL WS-WEEK >= 6"
+        ]
+      ]
+    }
+  ],
+  "deck": [
+    "PPT1100200002333",
+    "PPT7500050012125",
+    "PPT2100200123125",
+    "PPT4700000012100",
+    "PPT1400000010050",
+    "BPT47PT21012",
+    "BPT75PT11010",
+    "BPT75PT14025",
+    "DPT4730042",
+    "DPT7530056",
+    "DPT7560056",
+    "DPT7550002",
+    "PPT7500050123000"
+  ]
+}

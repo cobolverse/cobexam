@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
 
-from cobexam import EXAM, bank  # noqa: E402
+from cobexam import EXAM, bank, honours  # noqa: E402
 from cobexam.grade import grade  # noqa: E402
 from cobexam.runner import Builder  # noqa: E402
 
@@ -41,6 +41,29 @@ def row(result, note="", example=False):
             "settings": result.get("settings", ""), "example": example}
 
 
+def sit(builder, paper, jobs):
+    """The practice exam, a perfect paper and a lazy one. Stops if either gets the wrong mark."""
+    items = paper.exam(builder, SEED, jobs)
+    top = grade(items, {i.id: i.reference for i in items}, builder, "The reference answers",
+                SEED, jobs, paper)
+    lazy = grade(items, {i.id: i.lazy for i in items}, builder, "The lazy answers", SEED, jobs, paper)
+    if (top["score"], lazy["score"]) != (100.0, 0.0):
+        sys.exit("the grader is off: references %s, lazy %s" % (top["score"], lazy["score"]))
+    return items, top, lazy
+
+
+def real_results(paper, questions):
+    """Rows for the runs in results/ that sat this version of the paper, whole."""
+    rows = []
+    for path in sorted((ROOT / "results").glob("*.json")):
+        result = json.loads(path.read_text())
+        if result["exam"] == paper.EXAM and result["answered"] == questions:
+            rows.append(row(result))
+        else:
+            print("not on the %s sheet: %s" % (paper.EXAM, path.name))
+    return sorted(rows, key=lambda r: -r["score"])
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="_site")
@@ -49,22 +72,9 @@ def main():
     out = Path(args.out)
     sources = {s.id: s for s in bank.load()}
     with Builder() as builder:
-        items = bank.exam(builder, SEED, args.jobs)
-        top = grade(items, {i.id: i.reference for i in items}, builder, "The reference answers",
-                    SEED, args.jobs)
-        lazy = grade(items, {i.id: i.lazy for i in items}, builder, "The lazy answers",
-                     SEED, args.jobs)
-    if (top["score"], lazy["score"]) != (100.0, 0.0):
-        sys.exit("the grader is off: references %s, lazy %s" % (top["score"], lazy["score"]))
-
-    real = []
-    for path in sorted((ROOT / "results").glob("*.json")):
-        result = json.loads(path.read_text())
-        if result["exam"] == EXAM and result["answered"] == len(items):
-            real.append(row(result))
-        else:
-            print("not shown: %s (another exam, or not every question answered)" % path.name)
-    real.sort(key=lambda r: -r["score"])
+        items, top, lazy = sit(builder, bank, args.jobs)
+        hard, hard_top, hard_lazy = sit(builder, honours, args.jobs)
+    real = real_results(bank, len(items))
 
     questions = []
     for item in items:
@@ -91,7 +101,18 @@ def main():
                    row(lazy, "the program handed back unrepaired, output off by one digit", True)],
         "programs": [{"id": s.id, "title": s.meta["title"], "features": s.meta["features"],
                       "lines": len(s.cobol.splitlines())} for s in sources.values()],
-        "questions": questions}
+        "questions": questions,
+        "honours": {
+            "exam": honours.EXAM, "bank": honours.digest(), "total": len(hard),
+            "tests": sum(len(i.tests) for i in hard if i.kind != "explain"),
+            "kinds": {k: v["total"] for k, v in hard_top["kinds"].items()},
+            "rows": real_results(honours, len(hard)),
+            "checks": [row(hard_top, "a perfect paper", True),
+                       row(hard_lazy, "nothing repaired, output off by one digit", True)],
+            "systems": [{"id": s.id, "title": s.meta["title"], "features": s.meta["features"],
+                         "files": len(s.files),
+                         "lines": sum(len(t.splitlines()) for t in s.files.values())}
+                        for s in honours.load()]}}
 
     out.mkdir(parents=True, exist_ok=True)
     for name in ("index.html", "style.css", "app.js"):

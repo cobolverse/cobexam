@@ -27,16 +27,22 @@ jobs:
       - run: make selfcheck
 
   room:
-    name: The exam room (container)
+    name: The exam room (container, ${{ matrix.paper }} paper)
     runs-on: ubuntu-26.04
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {paper: ordinary, questions: 81}
+          - {paper: honours, questions: 36}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: make exam SEED=ci
+      - run: make exam SEED=ci PAPER=${{ matrix.paper }}
       - name: Grade a paper that repeats every question back
         run: |
           python3 -m cobexam ask exam.jsonl --cmd cat --yes
-          make grade SEED=ci MODEL=parrot OUT=parrot.json
-          python3 -c 'import json; r = json.load(open("parrot.json")); assert r["answered"] == 81 and r["score"] == 0, r'
+          make grade SEED=ci PAPER=${{ matrix.paper }} MODEL=parrot OUT=parrot.json
+          python3 -c 'import json; r = json.load(open("parrot.json")); assert r["answered"] == ${{ matrix.questions }} and r["score"] == 0, r'

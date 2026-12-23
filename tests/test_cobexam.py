@@ -1,9 +1,9 @@
 """Tests of the grader itself. The self-check (make selfcheck) covers the question bank."""
 import unittest
 
-from cobexam import bank, policy, runner
+from cobexam import bank, honours, policy, runner
 from cobexam.grade import grade_item
-from cobexam.runner import BuildError, Builder, extract, normalize
+from cobexam.runner import BuildError, Builder, extract, extract_files, normalize
 
 
 class Extract(unittest.TestCase):
@@ -21,6 +21,29 @@ class Extract(unittest.TestCase):
 
     def test_leading_spaces_survive(self):
         self.assertEqual(extract("```\n  STORE 1\n```"), "  STORE 1\n")
+
+
+class ExtractFiles(unittest.TestCase):
+    NAMES = ["MAIN.cbl", "SUB.cbl", "TAB.cpy"]
+
+    def files(self, answer):
+        return extract_files(answer, self.NAMES)
+
+    def test_label_before_the_fence(self):
+        answer = "MAIN.cbl is fine.\n\n**FILE: `SUB.cbl`**\n\n```cobol\nx\n```\nFILE: tab.cpy\n```\ny\n```"
+        self.assertEqual(self.files(answer), {"SUB.cbl": "x\n", "TAB.cpy": "y\n"})
+
+    def test_label_on_the_fence_or_inside(self):
+        self.assertEqual(self.files("```cobol TAB.cpy\ny\n```"), {"TAB.cpy": "y\n"})
+        self.assertEqual(self.files("```\nFILE: TAB.cpy\ny\n```"), {"TAB.cpy": "y\n"})
+
+    def test_program_id_is_a_label_too(self):
+        code = "       PROGRAM-ID. SUB IS RECURSIVE.\n"
+        self.assertEqual(self.files("Here:\n```\n" + code + "```"), {"SUB.cbl": code})
+
+    def test_last_version_wins_and_strays_are_left_out(self):
+        self.assertEqual(self.files("SUB.cbl\n```\na\n```\nSUB.cbl\n```\nb\n```\nlike\n```\nc\n```"),
+                         {"SUB.cbl": "b\n"})
 
 
 class Normalize(unittest.TestCase):
@@ -55,6 +78,14 @@ class Policy(unittest.TestCase):
             self.refused("cobol", source)
         self.allowed("cobol", '       PROGRAM-ID. SUB.\n           CALL "SUB".\n'
                               '      * CALL "SYSTEM"\n           SELECT F ASSIGN TO KEYBOARD.')
+
+
+    def test_cobol_with_files(self):
+        files = ["MAIN.cbl", "SUB.cbl", "TAB.cpy"]
+        good = '           COPY TAB.\n           CALL "SUB" USING X.'
+        self.assertIsNone(policy.violation("cobol", good, files))
+        for bad in ('           CALL "SYSTEM" USING X.', "           COPY SECRETS."):
+            self.assertIsNotNone(policy.violation("cobol", good + "\n" + bad, files))
 
 
 class Grading(unittest.TestCase):
@@ -125,6 +156,56 @@ class Grading(unittest.TestCase):
             self.assertNotEqual(program.run("")[0], "ok")
         finally:
             runner.RUN_SECONDS = old
+
+
+class Honours(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.builder = Builder()
+        cls.system = next(s for s in honours.load() if s.id == "payrun")
+        cls.items = {i.id: i for i in honours.HonoursMaker(cls.builder, "test").items_for(cls.system)}
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.builder.close()
+
+    def grade(self, item, answer):
+        return grade_item(self.items[item], answer, self.builder)
+
+    def test_all_ten_bugs_fit_together(self):
+        for system in honours.load():
+            self.assertEqual(len(system.meta["bugs"]), 2 * honours.BUGS)
+            broken = system.edited(*system.meta["bugs"])
+            self.assertEqual(broken, system.edited(*reversed(system.meta["bugs"])))
+            self.builder.build("system", broken)
+
+    def test_the_two_first_questions_cover_every_bug(self):
+        sets = [self.items["honours/fix/payrun/%d" % n].key["bugs"] for n in (1, 2)]
+        self.assertEqual(sorted(sets[0] + sets[1]), sorted(b["id"] for b in self.system.meta["bugs"]))
+
+    def test_every_bug_has_to_go(self):
+        item = self.items["honours/fix/payrun/1"]
+        self.assertTrue(self.grade(item.id, item.reference)["passed"])
+        self.assertEqual(len(item.key["near"]), honours.BUGS)
+        for near in item.key["near"]:
+            self.assertFalse(self.grade(item.id, near)["passed"])
+
+    def test_repair_without_files_or_with_a_forbidden_one(self):
+        name = "honours/fix/payrun/1"
+        self.assertIn("no file", self.grade(name, "I fixed it.")["reason"])
+        bad = self.system.files["TAXCALC.cbl"].replace("CALCULATE.", 'CALCULATE.\n           CALL "SYSTEM".')
+        self.assertIn("calls", self.grade(name, "FILE: TAXCALC.cbl\n```\n%s\n```" % bad)["reason"])
+
+    def test_a_deck_says_what_it_missed(self):
+        verdict = self.grade("honours/explain/payrun/deck-1", "```\nT99991W080\n```")
+        self.assertIn("does not notice change 1, 2, 3, 4, 5, 6", verdict["reason"])
+
+    def test_only_some_mistakes_come_with_a_complaint(self):
+        for number in (1, 2, 3):
+            item = self.items["honours/fix/payrun/%d" % number]
+            heard = [b["id"] for b in self.system.meta["bugs"] if b["ticket"] in item.prompt]
+            self.assertEqual(len(heard), honours.COMPLAINTS)
+            self.assertLess(set(heard), set(item.key["bugs"]))
 
 
 if __name__ == "__main__":

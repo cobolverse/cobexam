@@ -1,5 +1,6 @@
 """Compile and run programs in a scratch directory, with limits."""
 import hashlib
+import json
 import os
 import re
 import shutil
@@ -121,6 +122,16 @@ class Builder:
                 raise error from None
         return Program([str(home / "program")])
 
+    def _system(self, source, home):
+        """Several programs and copybooks, packed by honours.pack."""
+        system = json.loads(source)
+        home.mkdir()
+        for name, text in system["files"].items():
+            (home / name).write_text(text.rstrip("\n") + "\n")
+        others = [n for n in system["files"] if n.endswith(".cbl") and n != system["main"]]
+        self._compile(["cobc", "-x", "-o", "program", system["main"]] + others, home)
+        return Program([str(home / "program")])
+
     def _rust(self, source, home):
         home.mkdir()
         (home / "program.rs").write_text(source)
@@ -146,3 +157,28 @@ def extract(answer):
     blocks = [m.group(2) for m in FENCE.finditer(answer.replace("\r\n", "\n"))]
     blocks = [b for b in blocks if b.strip()]
     return blocks[-1] if blocks else answer.replace("\r\n", "\n")
+
+
+def extract_files(answer, names):
+    """{name: text} of the fenced blocks labelled with one of the names.
+
+    The label is the line before the fence, the fence line, or a FILE: line at
+    the top of the block. A program without one is known by its PROGRAM-ID.
+    """
+    answer, files, end = answer.replace("\r\n", "\n"), {}, 0
+    for found in FENCE.finditer(answer):
+        text = found.group(2)
+        before = answer[end:found.start()].strip().splitlines()[-1:]
+        label = " ".join(before + found.group(0).splitlines()[:1])
+        end = found.end()
+        inside = re.match(r"[ \t*>]*FILE:[^\n]*\n", text, re.I)
+        if inside:
+            label, text = inside.group(0), text[inside.end():]
+        words = re.findall(r"[A-Z0-9-]+\.[A-Z]+", label.upper())
+        hits = [n for n in names if n.upper() in words]
+        if not hits:
+            program = re.search(r"PROGRAM-ID\.\s+([A-Z0-9-]+)", text.upper())
+            hits = [n for n in names if program and n.upper() == program.group(1) + ".CBL"]
+        if len(hits) == 1 and text.strip():
+            files[hits[0]] = text
+    return files

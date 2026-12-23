@@ -94,16 +94,16 @@ function choose(next) {
   open(mine[0]);
 }
 
-function markSheet() {
+function markSheet(paper, rows, lead) {
   const cell = (kind) => (kind ? kind.passed + "/" + kind.total : "");
   const row = (r) => make("tr", {},
     make("td", {}, r.model, make("small", {}, r.note || [r.settings, "seed " + r.seed, r.date].filter(Boolean).join(", "))),
     make("td", {}, cell(r.kinds.fix)), make("td", {}, cell(r.kinds.translate)), make("td", {}, cell(r.kinds.explain)),
     make("td", { className: "score" }, r.score.toFixed(1)));
-  $("rows").replaceChildren(...data.rows.map(row), ...data.checks.map(row));
-  $("marks-lead").textContent = data.rows.length
+  $(rows).replaceChildren(...paper.rows.map(row), ...paper.checks.map(row));
+  $(lead).textContent = paper.rows.length
     ? "Every score here comes from a real run whose answers are in the repository. The last two rows check the grader itself."
-    : "No model has sat the exam yet. These two rows check the grader itself: known good answers must get 100 and lazy ones must get 0.";
+    : "No model has sat this paper yet. These two rows check the grader itself: known good answers must get 100 and lazy ones must get 0.";
 }
 
 fetch("data.json").then((r) => r.json()).then((d) => {
@@ -114,7 +114,11 @@ fetch("data.json").then((r) => r.json()).then((d) => {
   $("f-bank").textContent = "Question bank " + d.bank + ".";
   for (const k of ["fix", "translate", "explain"]) $("n-" + k).textContent = d.kinds[k] + " questions";
   $("programs").replaceChildren(...d.programs.map((p) => make("li", {}, make("strong", {}, p.title), " (" + p.lines + " lines)", make("small", {}, p.features.join(", ")))));
-  markSheet();
+  markSheet(d, "rows", "marks-lead");
+  markSheet(d.honours, "h-rows", "h-lead");
+  $("h-total").textContent = d.honours.total;
+  for (const k of ["fix", "translate", "explain"]) $("h-" + k).textContent = d.honours.kinds[k] + " questions";
+  $("systems").replaceChildren(...d.honours.systems.map((s) => make("li", {}, make("strong", {}, s.title), " (" + s.files + " files, " + s.lines + " lines)", make("small", {}, s.features.join(", ")))));
   choose("bug");
   document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => choose(b.dataset.form)));
   $("which").addEventListener("change", (e) => open(data.questions.find((q) => q.id === e.target.value)));
