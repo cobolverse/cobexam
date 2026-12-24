@@ -14,6 +14,18 @@ The score is the average of the three parts. No AI marks anything.
 
 Claude Opus 5.6 scored 100 on seed 2026-a, so this version cannot tell the strongest models apart. The same model also wrote the questions and the reference answers, which may have helped it, although it saw none of them during the run.
 
+## The honours paper
+
+A second paper of 36 questions, meant to be hard enough to tell strong models apart. It asks about four whole systems (a bank's day-end, a parts planner, telephone billing, a payroll), each 300 to 400 lines in several programs and copybooks, with a manual.
+
+| Part | Questions | The model has to |
+|---|---|---|
+| Fix | 12 | repair a system with five planted bugs at once. Complaints describe three of them; the other two only contradict the manual |
+| Translate | 8 | rewrite the whole system as one Rust or Python program |
+| Explain | 16 | print the system's full report for an input of 12 to 20 lines (8), write one short input that notices six given bugs (8) |
+
+The seed also picks which bugs are planted together. It has its own mark sheet and score, and the ordinary paper hasn't changed. No model has sat it yet, so whether it does tell strong models apart is not known.
+
 ## Why it is built this way
 
 - **No stored answers.** A seed makes the hidden inputs, and the expected output comes from running the correct program with GnuCOBOL while grading. A new seed is a new set of inputs.
@@ -32,13 +44,15 @@ python3 -m cobexam ask exam.jsonl --cmd "your-model-command" --yes
 make grade SEED=2026-a MODEL="your model"
 ```
 
+For the honours paper, add `PAPER=honours` to both `make` commands. It is about 190,000 tokens of questions.
+
 `ask` runs your command once per question and can be stopped and resumed. It costs whatever your command costs; without `--yes` it only says what it would run. You can also skip it and write `answers.jsonl` yourself, one `{"id": ..., "answer": ...}` per line.
 
 To get on the mark sheet, see [results/](results/README.md).
 
 ## Work on it
 
-`make help` lists the targets. `make test`, `make selfcheck` and `make site` need GnuCOBOL 3.2 and `rustc` (Ubuntu 26.04: `apt install gnucobol3 rustc`). To add a program, copy a directory in [programs/](programs/README.md) and run the self-check.
+`make help` lists the targets. `make test`, `make selfcheck` and `make site` need GnuCOBOL 3.2 and `rustc` (Ubuntu 26.04: `apt install gnucobol3 rustc`). To add a program, copy a directory in [programs/](programs/README.md) or [honours/](honours/README.md) and run the self-check.
 
 Related: [COBOLEval](https://github.com/BloopAI/COBOLEval) asks models to write new COBOL functions, which this exam doesn't. [cobol-bench](https://github.com/cobolverse/cobol-bench) measures compilers, not models.
 

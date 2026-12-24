@@ -1,0 +1,137 @@
+{
+  "title": "A bank's day-end run",
+  "main": "BANKDAY.cbl",
+  "record": "C(19|20|21)\\d\\d(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])|A\\d{4}[SCL]\\d{8}[0-9p-y]\\d{4}(19|20|21)\\d\\d(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])|H\\d{12}|T\\d{7}(DP|WD|\\?\\?)\\d{8}|T\\d{7}XF\\d{12}",
+  "features": [
+    "SORT with input and output procedures",
+    "COPY REPLACING",
+    "SEARCH",
+    "REDEFINES",
+    "CALL",
+    "two day-count rules"
+  ],
+  "bugs": [
+    {
+      "id": "deposits-last",
+      "ticket": "A customer was refused a withdrawal although the day's deposit covered it.",
+      "edits": [
+        [
+          "BANKDAY.cbl",
+          "           IF DT-CODE = \"DP\"\n",
+          "           IF DT-CODE NOT = \"DP\"\n"
+        ]
+      ]
+    },
+    {
+      "id": "first-nsf",
+      "ticket": "People complain about being charged for their very first refusal of the day.",
+      "edits": [
+        [
+          "BANKDAY.cbl",
+          "AT-NSF (WS-SRC) > 1\n",
+          "AT-NSF (WS-SRC) > 0\n"
+        ]
+      ]
+    },
+    {
+      "id": "exact-funds",
+      "ticket": "A customer couldn't take out exactly what was available.",
+      "edits": [
+        [
+          "BANKDAY.cbl",
+          "IF WT-AMOUNT > WS-AVAILABLE",
+          "IF WT-AMOUNT >= WS-AVAILABLE"
+        ]
+      ]
+    },
+    {
+      "id": "day-count",
+      "ticket": "Savings interest is a little off for some accounts. The number of days doesn't agree with a calendar.",
+      "edits": [
+        [
+          "INTCALC.cbl",
+          "WS-M * 153 + 2",
+          "WS-M * 153 + 3"
+        ]
+      ]
+    },
+    {
+      "id": "loan-31st",
+      "ticket": "A few loans show a day too few or too many.",
+      "edits": [
+        [
+          "INTCALC.cbl",
+          "               IF WS-DAY = 31\n                   MOVE 30 TO WS-DAY\n               END-IF\n",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "stale-tier",
+      "ticket": "Small savings accounts sometimes earn far too much interest. Run alone, the same account is right.",
+      "edits": [
+        [
+          "INTCALC.cbl",
+          "               MOVE ZERO TO WS-TIER-2\n",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "long-periods",
+      "ticket": "An account that hadn't been paid interest for years got interest for only a few months.",
+      "edits": [
+        [
+          "INTPARM.cpy",
+          "IP-DAYS             PIC 9(4).",
+          "IP-DAYS             PIC 9(3)."
+        ]
+      ]
+    },
+    {
+      "id": "transfer-balance",
+      "ticket": "After some transfers the journal shows a balance that belongs to somebody else.",
+      "edits": [
+        [
+          "BANKDAY.cbl",
+          "MOVE AT-BALANCE (WS-SRC) TO JL-BALANCE",
+          "MOVE AT-BALANCE (WS-HIT) TO JL-BALANCE"
+        ]
+      ]
+    },
+    {
+      "id": "self-transfer",
+      "ticket": "The totals include transfers from an account to itself.",
+      "edits": [
+        [
+          "BANKDAY.cbl",
+          "IF NOT FOUND OR WS-HIT = WS-SRC\n",
+          "IF NOT FOUND\n"
+        ]
+      ]
+    },
+    {
+      "id": "lost-target",
+      "ticket": "Transfers are refused as BAD TARGET although the receiving account is right there in the file.",
+      "edits": [
+        [
+          "BANKDAY.cbl",
+          "           SET AX TO 1\n",
+          ""
+        ]
+      ]
+    }
+  ],
+  "deck": [
+    "C20240301",
+    "A1014S000039298032520231231",
+    "A1000S000500000032520231223",
+    "A1007L00001183p085020200131",
+    "A2000S000010000032520240301",
+    "T0071000WD00500001",
+    "T0041000XF004950001014",
+    "T0011000DP00046790",
+    "T0021000XF004950011000",
+    "T0082000WD00010000"
+  ]
+}

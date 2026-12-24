@@ -1,0 +1,135 @@
+{
+  "title": "Telephone billing",
+  "main": "CALLRATE.cbl",
+  "record": "S,\\d{6},[BRX],[A-Z_]{1,12}|C,\\d{6},([01]\\d|2[0-3])[0-5]\\d[0-5]\\d,\\d{1,5},\\+?[0-9-]{1,18}|X,1",
+  "features": [
+    "UNSTRING and STRING",
+    "tables loaded with REDEFINES",
+    "reference modification",
+    "longest-prefix match",
+    "calls across midnight",
+    "fractions of a cent"
+  ],
+  "bugs": [
+    {
+      "id": "first-prefix",
+      "ticket": "Calls to a mobile were billed as local ones.",
+      "edits": [
+        [
+          "RATER.cbl",
+          "IF RT-LEN (RX) > WS-BEST-LEN\n",
+          "IF WS-BEST = 0\n"
+        ]
+      ]
+    },
+    {
+      "id": "free-call-fee",
+      "ticket": "Subscribers pay for calls that their free seconds cover completely.",
+      "edits": [
+        [
+          "RATER.cbl",
+          "IF CP-PEAK + CP-OFF-PEAK > 0",
+          "IF WS-BILLED > 0"
+        ]
+      ]
+    },
+    {
+      "id": "next-day",
+      "ticket": "A call that went on all night was billed off-peak to the end.",
+      "edits": [
+        [
+          "RATER.cbl",
+          "UNTIL WS-DAY > WS-TO",
+          "UNTIL WS-DAY > 0"
+        ]
+      ]
+    },
+    {
+      "id": "sixes",
+      "ticket": "A call of exactly a minute is billed as 66 seconds.",
+      "edits": [
+        [
+          "RATER.cbl",
+          "(WS-BILLED + 5) / 6",
+          "(WS-BILLED + 6) / 6"
+        ]
+      ]
+    },
+    {
+      "id": "zero-seconds",
+      "ticket": "Calls that were never answered are being billed.",
+      "edits": [
+        [
+          "RATER.cbl",
+          "           IF WS-BILLED = 0\n               EXIT PARAGRAPH\n           END-IF\n",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "free-mobile",
+      "ticket": "Free seconds aren't used for calls to mobiles.",
+      "edits": [
+        [
+          "RATER.cbl",
+          "IF CP-ZONE < 3",
+          "IF CP-ZONE < 2"
+        ]
+      ]
+    },
+    {
+      "id": "big-discount",
+      "ticket": "A customer who spent a little over 50.00 got a smaller discount than one who spent a little less.",
+      "edits": [
+        [
+          "CALLRATE.cbl",
+          "3 + (WS-NET - 50) * 0.25",
+          "(WS-NET - 50) * 0.25"
+        ]
+      ]
+    },
+    {
+      "id": "total-cut-off",
+      "ticket": "The total on some bills is a cent too low.",
+      "edits": [
+        [
+          "CALLRATE.cbl",
+          "COMPUTE BL-TOTAL ROUNDED = WS-NET",
+          "COMPUTE BL-TOTAL = WS-NET"
+        ]
+      ]
+    },
+    {
+      "id": "gross-decimals",
+      "ticket": "With many short calls the gross on the bill is a few cents under the sum of the calls.",
+      "edits": [
+        [
+          "SUBTAB.cpy",
+          "PIC S9(5)V9(4) COMP-3",
+          "PIC S9(5)V99 COMP-3"
+        ]
+      ]
+    },
+    {
+      "id": "zone-seconds",
+      "ticket": "The seconds per zone don't add up to the seconds on the calls.",
+      "edits": [
+        [
+          "CALLRATE.cbl",
+          "ADD CP-PEAK CP-OFF-PEAK CP-FREE-USED\n",
+          "ADD CP-PEAK CP-OFF-PEAK\n"
+        ]
+      ]
+    }
+  ],
+  "deck": [
+    "S,200100,B,EMBASSY",
+    "S,200200,R,ACE_TOOLS",
+    "S,200300,B,ACE_TOOLS",
+    "C,200300,065904,40000,+49-30-1",
+    "C,200200,175939,1,+447-700-1",
+    "C,200100,235932,40000,+44-20-7946",
+    "C,200100,175950,60,+33-1-55",
+    "C,200100,075844,0,0123-456"
+  ]
+}

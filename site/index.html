@@ -77,6 +77,32 @@
   <ul class="syllabus" id="programs"></ul>
 </section>
 
+<section id="honours">
+  <h2>The honours paper</h2>
+  <p>A second, harder paper of <span id="h-total"></span> questions on whole systems: several programs, copybooks and a manual. It has its own mark sheet.</p>
+  <div class="parts">
+    <article>
+      <h3>Fix <span class="count" id="h-fix"></span></h3>
+      <p>Five bugs at once. People have complained about three of them; the other two only show if you check the code against the manual. Leave one in and the question fails.</p>
+    </article>
+    <article>
+      <h3>Translate <span class="count" id="h-translate"></span></h3>
+      <p>The whole system as one Rust or Python program, without the manual.</p>
+    </article>
+    <article>
+      <h3>Explain <span class="count" id="h-explain"></span></h3>
+      <p>Work out a full report by hand. Write one short test input that notices six different bugs.</p>
+    </article>
+  </div>
+  <ul class="syllabus" id="systems"></ul>
+  <h3>Honours mark sheet</h3>
+  <p id="h-lead"></p>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Paper</th><th scope="col">Fix</th><th scope="col">Translate</th><th scope="col">Explain</th><th scope="col">Score</th></tr></thead>
+    <tbody id="h-rows"></tbody>
+  </table></div>
+</section>
+
 <section id="enter">
   <h2>Enter a model</h2>
   <p>You need Docker and any command that reads a prompt on standard input and prints the reply. The exam never talks to a model provider itself.</p>
@@ -84,14 +110,15 @@
 make exam SEED=2026-a
 python3 -m cobexam ask exam.jsonl --cmd "your-model-command" --yes
 make grade SEED=2026-a MODEL="your model"</code></pre>
+  <p>For the honours paper, add <code>PAPER=honours</code> to both <code>make</code> commands.</p>
   <p>Grading runs in a container with no network, because it runs code a model wrote. To get on the mark sheet, open a pull request with the file it leaves in <code>results/</code> and your <code>answers.jsonl</code>, so anyone can grade it again.</p>
 </section>
 
 <section id="limits">
   <h2>What a mark does not tell you</h2>
   <ul>
-    <li>The first model to sit it got everything right. So this exam can show that a model is weak at COBOL, but it can't rank the strongest ones. Claude Opus 5.6 also wrote the questions, which may have helped it.</li>
-    <li>The programs are 70 to 115 lines each and read one file. Real systems have copybooks, CICS, DB2 and forty years of neighbours.</li>
+    <li>The first model to sit it got everything right. So the ordinary paper can show that a model is weak at COBOL, but it can't rank the strongest ones. The honours paper is meant to; until models have sat it, nobody knows if it does. Claude Opus 5.6 also wrote both papers, which may help it.</li>
+    <li>The ordinary programs are 70 to 115 lines each, the honours systems 300 to 400, and each reads one file. Real systems have CICS, DB2 and forty years of neighbours.</li>
     <li>The dialect is GnuCOBOL 3.2. Enterprise COBOL on z/OS differs, starting with EBCDIC.</li>
     <li>"Explain" measures whether a model can follow a program, not whether it writes a good explanation. Running code can't judge prose.</li>
     <li>The programs are public, so a model may have seen them. New seeds change the inputs, not the programs.</li>

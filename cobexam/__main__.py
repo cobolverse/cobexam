@@ -8,9 +8,11 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 
-from . import EXAM, KINDS, bank
+from . import bank, honours
 from .grade import grade, grade_item
 from .runner import Builder
+
+PAPERS = {"ordinary": bank, "honours": honours}
 
 
 def read_jsonl(path):
@@ -33,11 +35,11 @@ def pick(items, only):
 
 def cmd_build(args):
     with Builder() as builder:
-        items = pick(bank.exam(builder, args.seed, args.jobs), args.only)
+        items = pick(args.paper.exam(builder, args.seed, args.jobs), args.only)
     write(args.out, "".join(json.dumps(i.public()) + "\n" for i in items))
     size = sum(len(i.prompt) for i in items)
     print("%s: %d questions, about %d thousand tokens of prompts (exam %s, seed %s)" % (
-        args.out, len(items), round(size / 3.2 / 1000), EXAM, args.seed), file=sys.stderr)
+        args.out, len(items), round(size / 3.2 / 1000), args.paper.EXAM, args.seed), file=sys.stderr)
 
 
 def cmd_ask(args):
@@ -92,13 +94,13 @@ def cmd_grade(args):
         print("no answers in %s" % args.answers, file=sys.stderr)
         return 2
     with Builder() as builder:
-        items = bank.exam(builder, args.seed, args.jobs)
+        items = args.paper.exam(builder, args.seed, args.jobs)
         unknown = set(answers) - {i.id for i in items}
         if unknown:
             print("not in this exam: %s" % ", ".join(sorted(unknown)), file=sys.stderr)
             return 2
         result = grade(items, answers, builder, args.model, args.seed, args.jobs,
-                       date=args.date, settings=args.settings)
+                       paper=args.paper, date=args.date, settings=args.settings)
     show(result)
     if args.out:
         write(args.out, json.dumps(result, indent=1) + "\n")
@@ -110,12 +112,18 @@ def cmd_selfcheck(args):
     bad = 0
     with Builder() as builder:
         for seed in args.seeds:
-            items = pick(bank.exam(builder, seed, args.jobs), args.only)
+            items = pick(args.paper.exam(builder, seed, args.jobs), args.only)
             with ThreadPoolExecutor(args.jobs) as pool:
                 pairs = list(pool.map(lambda i: (grade_item(i, i.reference, builder),
                                                  grade_item(i, i.lazy, builder),
-                                                 grade_item(i, i.prompt, builder)), items))
-            for item, (good, lazy, parrot) in zip(items, pairs):
+                                                 grade_item(i, i.prompt, builder),
+                                                 [grade_item(i, n, builder)
+                                                  for n in i.key.get("near", [])]), items))
+            for item, (good, lazy, parrot, near) in zip(items, pairs):
+                for bug, verdict in zip(item.key.get("bugs", []), near):
+                    if verdict["passed"]:
+                        bad += 1
+                        print("seed %s %s: passes with %s left in" % (seed, item.id, bug))
                 if not good["passed"]:
                     bad += 1
                     print("seed %s %s: the reference answer fails: %s" % (
@@ -127,8 +135,8 @@ def cmd_selfcheck(args):
                     bad += 1
                     print("seed %s %s: repeating the question passes" % (seed, item.id))
             print("seed %s: %d questions, %d references pass, %d lazy answers fail" % (
-                seed, len(items), sum(g["passed"] for g, _, _ in pairs),
-                sum(not z["passed"] for _, z, _ in pairs)))
+                seed, len(items), sum(g["passed"] for g, _, _, _ in pairs),
+                sum(not z["passed"] for _, z, _, _ in pairs)))
     print("self-check " + ("FAILED: %d problems" % bad if bad else "passed"))
     return 1 if bad else 0
 
@@ -167,7 +175,12 @@ def main():
     p.add_argument("--only", action="append")
     p.set_defaults(run=cmd_selfcheck)
 
+    for name in ("build", "grade", "selfcheck"):
+        sub.choices[name].add_argument("--paper", choices=PAPERS, default="ordinary")
+
     args = parser.parse_args()
+    if "paper" in args:
+        args.paper = PAPERS[args.paper]
     sys.exit(args.run(args) or 0)
 
 

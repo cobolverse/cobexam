@@ -53,24 +53,30 @@ def _rust(source):
     return None
 
 
-def _cobol(source):
+def _cobol(source, files=()):
     lines = []
     for line in source.upper().splitlines():
         if line[6:7] in ("*", "/") or line.lstrip().startswith("*"):
             continue
         lines.append(line.split("*>")[0])
     code = "\n".join(lines)
-    own = set(re.findall(r"PROGRAM-ID\s*\.\s*[\"']?([A-Z0-9_-]+)", code))
+    own = {f[:-4].upper() for f in files if f.endswith(".cbl")}
+    own |= set(re.findall(r"PROGRAM-ID\s*\.\s*[\"']?([A-Z0-9_-]+)", code))
     for target in re.findall(r"(?<![A-Z0-9-])CALL\s+(\S+)", code):
         if target.strip("\"'.") not in own or target[0] not in "\"'":
             return "calls %s" % target
     for target in re.findall(r"(?<![A-Z0-9-])ASSIGN\s+(?:TO\s+)?(\S+)", code):
         if target.strip("\"'.") not in ("KEYBOARD", "DISPLAY", "SORTWK"):
             return "opens %s" % target
-    found = re.search(r"(?<![A-Z0-9-])COPY\s+\S+", code)
-    return "uses %s" % found.group(0) if found else None
+    copybooks = {f[:-4].upper() for f in files if f.endswith(".cpy")}
+    for found in re.finditer(r"(?<![A-Z0-9-])COPY\s+(\S+)", code):
+        if found.group(1).strip("\"'.") not in copybooks:
+            return "uses %s" % found.group(0)
+    return None
 
 
-def violation(language, source):
-    """Why this answer is refused, or None."""
-    return {"python": _python, "rust": _rust, "cobol": _cobol}[language](source)
+def violation(language, source, files=()):
+    """Why this answer is refused, or None. files: names COBOL may CALL and COPY."""
+    if language == "cobol":
+        return _cobol(source, files)
+    return {"python": _python, "rust": _rust}[language](source)
